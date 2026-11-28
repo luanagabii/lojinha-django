@@ -172,7 +172,7 @@ em { /* itálicos dos títulos */
     outline: none; /* tira contorno ao clicar */
 }
 
-.link-voltar-loja {
+.busca .link-voltar-loja {
     font-family: var(--fonte-texto);
 }
 
@@ -930,6 +930,7 @@ em { /* itálicos dos títulos */
     display: inline-block;
     margin-bottom: 2rem;
     border-bottom: 1px solid var(--texto);
+    font-family: var(--fonte-texto);
     font-size: 0.7rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
