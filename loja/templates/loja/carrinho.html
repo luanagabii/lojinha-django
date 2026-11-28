@@ -35,7 +35,6 @@
             </nav>
 
             <div class="busca"> <!-- Área da direita do cabeçalho -->
-                <a class="link-voltar-loja" href="{% url 'loja:index' %}">← Voltar à loja</a> <!-- Link para a página inicial -->
                 <a class="link-carrinho" href="{% url 'loja:carrinho' %}" aria-label="Carrinho, {{ carrinho_quantidade }} itens">
                     <svg class="icone-carrinho" aria-hidden="true" viewBox="0 0 24 24" fill="none">
                         <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -51,6 +50,7 @@
 
         <main class="carrinho">
 
+            <a class="voltar-loja" href="{% url 'loja:index' %}">← Voltar à loja</a>
             <div class="carrinho-topo"> <!-- Título da página -->
                 <p class="etiqueta">Sua seleção</p>
                 <h2>Meu carrinho</h2>
