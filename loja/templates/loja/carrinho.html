@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho • Ghoul Vault</title>
+    <link rel="icon" type="image/png" href="{% static 'loja/img/favicon.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Acelera a conexão com o Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet"> <!-- Carrega as mesmas fontes do site -->
+
+
+    <!-- Link para o CSS externo -->
+    <link rel="stylesheet" href="{% static 'loja/css/estilo.css' %}">
+
+
+
+
+</head>
+<body>
+        <header class="cabecalho"> <!-- Cabeçalho do site -->
+            <div class="logo"> <!-- Bloco do logotipo -->
+                <div class="logo-circulo">GV</div> <!-- Imagem do logotipo -->
+                <div> <!-- Agrupa nome e subtítulo -->
+                    <h1>Ghoul <span class="logo-separador">•</span> Vault</h1> <!-- Nome da loja -->
+                    <p>Monster High Archive</p> <!-- Subtítulo pequeno do logo -->
+                </div>
+            </div>
+
+            <nav class="menu"> <!-- Menu de navegação -->
+                <a href="{% url 'loja:index' %}#acervo">Acervo</a>
+                <a href="{% url 'loja:index' %}#vault">The Vault</a>
+                <a href="{% url 'loja:index' %}#curadoria">Curadoria</a>
+                <a href="{% url 'loja:index' %}#galeria">A Galeria</a>
+            </nav>
+
+            <div class="busca"> <!-- Área da direita do cabeçalho -->
+                <a class="link-voltar-loja" href="{% url 'loja:index' %}">← Voltar à loja</a> <!-- Link para a página inicial -->
+                <a class="link-carrinho" href="{% url 'loja:carrinho' %}" aria-label="Carrinho, {{ carrinho_quantidade }} itens">
+                    <svg class="icone-carrinho" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="10" cy="20" r="1" fill="currentColor"/>
+                        <circle cx="18" cy="20" r="1" fill="currentColor"/>
+                    </svg>
+                    <span>Carrinho</span>
+                    <span class="contador-carrinho">{{ carrinho_quantidade }}</span>
+                </a>
+            </div>
+        </header>
+
+
+        <main class="carrinho">
+
+            <div class="carrinho-topo"> <!-- Título da página -->
+                <p class="etiqueta">Sua seleção</p>
+                <h2>Meu carrinho</h2>
+            </div>
+            {% if itens %}
+                <div class="carrinho-layout">
+                    <section class="carrinho-itens" aria-label="Produtos no carrinho">
+                        {% for item in itens %}
+                        <article class="carrinho-item">
+                            <a class="carrinho-item-imagem" href="{% url 'loja:produto' item.produto.id %}">
+                                <img src="{% static item.produto.imagem %}" alt="{{ item.produto.nome }}">
+                            </a>
+                            <div class="carrinho-item-info">
+                                <h3>{{ item.produto.nome }}</h3>
+                                {% if item.produto.subtitulo %}<p>{{ item.produto.subtitulo }}</p>{% endif %}
+                                <span>Peça única · Quantidade: 1</span>
+                            </div>
+                            <div class="carrinho-item-acoes">
+                                <strong>R$ {{ item.produto.preco }}</strong>
+                                <form method="post" action="{% url 'loja:remover' item.produto.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="botao-remover">Remover</button>
+                                </form>
+                            </div>
+                        </article>
+                        {% endfor %}
+                    </section>
+
+                    <aside class="checkout">
+                        <p class="etiqueta">Reserva da sua peça</p>
+                        <h3>Finalizar compra</h3>
+                        <p class="checkout-intro">Preencha seus dados para continuar o atendimento pelo WhatsApp.</p>
+                        <div class="checkout-total">
+                            <span>Total</span>
+                            <strong>R$ {{ total }}</strong>
+                        </div>
+                        <form class="checkout-form" method="post" action="{% url 'loja:finalizar' %}">
+                            {% csrf_token %}
+                            <label for="nome">Seu nome</label>
+                            <input type="text" id="nome" name="nome" autocomplete="name" required>
+                            <label for="whatsapp">WhatsApp com DDD</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="(81) 99999-9999" autocomplete="tel" required>
+                            <button type="submit" class="botao">Continuar pelo WhatsApp →</button>
+                        </form>
+                        <p class="aviso">Cada produto é único e fica reservado por tempo limitado.</p>
+                    </aside>
+                </div>
+            {% else %}
+                <section class="carrinho-vazio">
+                    <p>Seu carrinho está vazio.</p>
+                    <a class="botao" href="{% url 'loja:index' %}#acervo">Ver produtos</a>
+                </section>
+            {% endif %}
+        </main>                        
+
+
+        <footer class="rodape"> <!-- Rodapé do site -->
+            <div> <!-- Coluna esquerda -->
+                <h2>Ghoul <span class="logo-separador">•</span>Vault</h2> <!-- Nome da loja -->
+                <nav> <!-- Links do rodapé -->
+                    <a href="{% url 'loja:index' %}#acervo">Acervo</a>
+                    <a href="{% url 'loja:index' %}#vault">Vault</a>
+                    <a href="{% url 'loja:index' %}#contato">Contato</a>
+                </nav>
+            </div>
+            <div> <!-- Coluna direita -->
+                <p>Curadoria independente de bonecas para colecionadores.</p> <!-- Frase do rodapé -->
+                <small>© 2026 Ghoul Vault - Desenvolvido por Luana Gabriela.
+                Monster High é marca de seus respectivos proprietários. Loja independente.</small> <!-- Aviso legal -->
+            </div>
+        </footer>
+    </body>
+</html>

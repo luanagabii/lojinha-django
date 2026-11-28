@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato • Ghoul Vault</title>
+    <link rel="icon" type="image/png" href="{% static 'loja/img/favicon.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Acelera a conexão com o Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet"> <!-- Carrega as mesmas fontes do site -->
+
+
+    <!-- Link para o CSS externo -->
+    <link rel="stylesheet" href="{% static 'loja/css/estilo.css' %}">
+
+
+</head>
+<body>
+ <div class="faixa-topo"> <!-- Faixa escura bem fina no topo -->
+            <span>Envio segurado para todo o Brasil</span> <!-- Primeira mensagem da faixa -->
+            <span>•</span>
+            <span>Curadoria especializada em Monster High</span> <!-- Segunda mensagem da faixa -->
+        </div>
+
+        <header class="cabecalho"> <!-- Cabeçalho do site -->
+            <div class="logo"> <!-- Bloco do logotipo -->
+                <div class="logo-circulo">GV</div> <!-- Imagem do logotipo -->
+                <div> <!-- Agrupa nome e subtítulo -->
+                    <h1>Ghoul <span class="logo-separador">•</span> Vault</h1> <!-- Nome da loja -->
+                    <p>Monster High Archive</p> <!-- Subtítulo pequeno do logo -->
+                </div>
+            </div>
+
+            <nav class="menu"> <!-- Menu de navegação -->
+                <a href="{% url 'loja:index' %}#acervo">Acervo</a> <!-- Link para o acervo -->
+                <a href="{% url 'loja:index' %}#vault">The Vault</a> <!-- Link para o cofre -->
+                <a href="{% url 'loja:index' %}#curadoria">Curadoria</a> <!-- Link para a curadoria -->
+                <a href="{% url 'loja:index' %}#galeria">A Galeria</a> <!-- Link para a galeria -->
+            </nav>
+
+            <nav> <!-- Agrupar carrinho -->
+            <a class="link-carrinho" href="{% url 'loja:carrinho' %}" aria-label="Carrinho, {{ carrinho_quantidade }} itens">
+                <svg class="icone-carrinho" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="10" cy="20" r="1" fill="currentColor"/>
+                    <circle cx="18" cy="20" r="1" fill="currentColor"/>
+                </svg>
+                <span>Carrinho</span>
+                <span class="contador-carrinho">{{ carrinho_quantidade }}</span>
+            </a>
+        </nav>
+        </header>
+
+        <main class="contato" id="contato"> <!-- Conteúdo principal da página de contato -->
+
+        <section class="contato-info"> <!-- Coluna da esquerda: textos e canais -->
+            <p class="etiqueta">Fale com a galeria</p> <!-- Rótulo rosa pequeno -->
+            <h2>Contato</h2> <!-- Título da página -->
+            <p class="contato-texto">Dúvidas sobre uma peça, envio ou pagamento? Escreva para nós e respondemos em até 2 dias úteis.</p> <!-- Texto de apresentação -->
+
+            <ul class="canais"> <!-- Lista dos canais de contato -->
+                <li><span>E-mail</span> contato@ghoulvault.com</li> <!-- E-mail (troque pelo seu) -->
+                <li><span>Instagram</span> @ghoulvault</li> <!-- Instagram (troque pelo seu) -->
+                <li><span>Atendimento</span> Segunda a sexta, 9h às 18h</li> <!-- Horário de atendimento -->
+            </ul>
+        </section>
+
+        <section class="contato-form"> <!-- Coluna da direita: formulário -->
+            {% if messages %}
+                {% for message in messages %}
+                <p class="contato-sucesso">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+            <form action="{% url 'loja:contato' %}" method="post"> <!-- Formulário de mensagem -->
+                {% csrf_token %} {# Proteção obrigatória do Django em formulários POST #}
+
+                <label for="id_nome">Nome</label> <!-- Rótulo do campo nome -->
+                {{ form.nome }}
+                {{ form.nome.errors }}
+
+                <label for="id_email">E-mail</label> <!-- Rótulo do campo e-mail -->
+                {{ form.email }}
+                {{ form.email.errors }}
+
+                <label for="id_assunto">Assunto</label> <!-- Rótulo da lista de assuntos -->
+                {{ form.assunto }}
+                {{ form.assunto.errors }}
+
+                <label for="id_mensagem">Mensagem</label> <!-- Rótulo do campo de mensagem -->
+                {{ form.mensagem }}
+                {{ form.mensagem.errors }}
+                {{ form.non_field_errors }}
+
+                <button type="submit" class="botao">Enviar mensagem →</button> <!-- Botão de enviar -->
+            </form>
+        </section>
+
+        </main>
+
+        <footer class="rodape"> <!-- Rodapé do site -->
+            <div> <!-- Coluna esquerda -->
+                <h2>Ghoul <span class="logo-separador">•</span>Vault</h2> <!-- Nome da loja -->
+                <nav> <!-- Links do rodapé -->
+                    <a href="{% url 'loja:index' %}#acervo">Acervo</a> <!-- Link 1 -->
+                    <a href="{% url 'loja:index' %}#vault">Vault</a> <!-- Link 2 -->
+                    <a href="{% url 'loja:contato' %}">Contato</a> <!-- Link 3 -->
+                </nav>
+            </div>
+            <div> <!-- Coluna direita -->
+                <p>Curadoria independente de bonecas para colecionadores.</p> <!-- Frase do rodapé -->
+                <small>© 2026 Ghoul Vault - Desenvolvido por Luana Gabriela. 
+                Monster High é marca de seus respectivos proprietários. Loja independente.</small> <!-- Aviso legal -->
+            </div>
+        </footer>
+    </body>
+</html>

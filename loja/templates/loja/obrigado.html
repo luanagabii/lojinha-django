@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra • Ghoul Vault</title>
+    <link rel="icon" type="image/png" href="{% static 'loja/img/favicon.png' %}">
+
+
+    <!-- Link para o CSS externo -->
+    <link rel="stylesheet" href="{% static 'loja/css/estilo.css' %}">
+
+
+
+
+</head>
+<body>
+        <header class="cabecalho"> <!-- Cabeçalho do site -->
+            <div class="logo"> <!-- Bloco do logotipo -->
+                <div class="logo-circulo">GV</div> <!-- Imagem do logotipo -->
+                <div> <!-- Agrupa nome e subtítulo -->
+                    <h1>Ghoul <span class="logo-separador">•</span> Vault</h1> <!-- Nome da loja -->
+                    <p>Monster High Archive</p> <!-- Subtítulo pequeno do logo -->
+                </div>
+            </div>
+
+
+            <nav class="menu"> <!-- Menu de navegação -->
+                <a href="{% url 'loja:index' %}#acervo">Acervo</a>
+                <a href="{% url 'loja:index' %}#vault">The Vault</a>
+                <a href="{% url 'loja:index' %}#curadoria">Curadoria</a>
+                <a href="{% url 'loja:index' %}#galeria">A Galeria</a>
+            </nav>
+
+
+            <nav> <!-- Agrupa os links do menu de navegação -->
+            <a class="link-carrinho" href="{% url 'loja:carrinho' %}" aria-label="Carrinho, {{ carrinho_quantidade }} itens">
+                <svg class="icone-carrinho" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="10" cy="20" r="1" fill="currentColor"/>
+                    <circle cx="18" cy="20" r="1" fill="currentColor"/>
+                </svg>
+                <span>Carrinho</span>
+                <span class="contador-carrinho">{{ carrinho_quantidade }}</span>
+            </a>
+        </nav>
+        </header>
+
+
+        <main class="obrigado"> <!-- Conteúdo principal -->
+            <h2>Obrigado, {{ nome }}!</h2>
+            <p>Recebemos o seu pedido e vamos seguir com a venda pelo
+            WhatsApp que você informou: <strong>{{ whatsapp }}</strong>.</p>
+
+            <a class="botao" href="{% url 'loja:index' %}">Voltar para a
+            loja</a>
+        </main>
+
+
+        <footer class="rodape"> <!-- Rodapé do site -->
+            <div> <!-- Coluna esquerda -->
+                <h2>Ghoul <span class="logo-separador">•</span> Vault</h2> <!-- Nome da loja -->
+                <nav> <!-- Links do rodapé -->
+                    <a href="{% url 'loja:index' %}#acervo">Acervo</a>
+                    <a href="{% url 'loja:index' %}#vault">Vault</a>
+                    <a href="{% url 'loja:index' %}#contato">Contato</a>
+                </nav>
+            </div>
+            <div> <!-- Coluna direita -->
+                <p>Curadoria independente de bonecas para colecionadores.</p> <!-- Frase do rodapé -->
+                <small>© 2026 Ghoul Vault - Desenvolvido por Luana Gabriela.
+                Monster High é marca de seus respectivos proprietários. Loja independente.</small> <!-- Aviso legal -->
+            </div>
+        </footer>
+    </body>
+</html>

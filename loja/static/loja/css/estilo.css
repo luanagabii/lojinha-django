@@ -1,0 +1,1473 @@
+/* ===== VARIÁVEIS: cores e fontes usadas no site inteiro ===== */
+:root { /* :root = a página toda; aqui guardamos valores reutilizáveis */
+    --roxo: #2d1745; /* roxo principal */
+    --roxo-escuro: #1b0f26; /* roxo quase preto (faixa, cofre) */
+    --osso: #f1e9dc; /* fundo claro bege */
+    --osso-escuro: #e8ddd3; /* bege mais escuro */
+    --rosa: #cf1673; /* rosa de destaque */
+    --rosa-claro: #e9a3cc; /* rosa suave para "Vault" */
+    --texto: #1a1420; /* cor dos textos */
+    --cinza: #6b6470; /* cor dos textos secundários */
+    --fonte-titulo: "Cormorant Garamond", serif; /* fonte dos títulos */
+    --fonte-texto: "Inter", sans-serif; /* fonte dos textos */
+}
+
+/* ===== RESET: zera as margens padrão do navegador ===== */
+* { /* * = todos os elementos */
+    margin: 0; /* tira margem externa */
+    padding: 0; /* tira margem interna */
+    box-sizing: border-box; /* padding e borda entram na largura */
+}
+
+body { /* corpo da página */
+    font-family: var(--fonte-texto); /* fonte padrão dos textos */
+    color: var(--texto); /* cor padrão do texto */
+    background: var(--osso); /* fundo bege */
+    line-height: 1.6; /* espaço entre linhas */
+}
+
+a { /* todos os links */
+    color: inherit; /* usam a cor do texto ao redor */
+    text-decoration: none; /* sem sublinhado */
+}
+
+img { /* todas as imagens */
+    display: block; /* tira espaço extra embaixo da imagem */
+    width: 100%; /* ocupam a largura do container */
+    object-fit: cover; /* cortam sem deformar */
+}
+
+ul, ol { /* listas */
+    list-style: none; /* sem bolinhas ou números */
+}
+
+h1, h2, h3 { /* títulos */
+    font-family: var(--fonte-titulo); /* fonte serifada elegante */
+    font-weight: 400; /* peso leve */
+    line-height: 1.05; /* linhas de título juntinhas */
+}
+
+h2 { /* títulos de seção */
+    font-size: 3rem; /* tamanho grande */
+}
+
+em { /* itálicos dos títulos */
+    color: var(--roxo); /* itálico em roxo */
+}
+
+/* ===== ELEMENTOS REUTILIZÁVEIS ===== */
+.etiqueta { /* rótulo rosa pequeno acima dos títulos */
+    color: var(--rosa); /* cor rosa */
+    font-size: 0.65rem; /* letra pequena */
+    letter-spacing: 0.2em; /* espaço entre letras */
+    text-transform: uppercase; /* tudo maiúsculo */
+    margin-bottom: 1rem; /* espaço abaixo */
+}
+
+.botao { /* botão roxo principal */
+    background: var(--roxo); /* fundo roxo */
+    color: white; /* texto branco */
+    padding: 1.1rem 2rem; /* espaço interno */
+    font-size: 0.7rem; /* letra pequena */
+    letter-spacing: 0.15em; /* espaço entre letras */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.botao-claro { /* botão branco do cofre */
+    display: inline-block; /* aceita padding e margem */
+    background: white; /* fundo branco */
+    color: var(--roxo-escuro); /* texto escuro */
+    padding: 1rem 1.8rem; /* espaço interno */
+    font-size: 0.7rem; /* letra pequena */
+    letter-spacing: 0.15em; /* espaço entre letras */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.link-sublinhado { /* link com linha embaixo */
+    border-bottom: 1px solid var(--texto); /* sublinhado fino */
+    font-size: 0.7rem; /* letra pequena */
+    letter-spacing: 0.15em; /* espaço entre letras */
+    text-transform: uppercase; /* maiúsculo */
+    padding-bottom: 0.2rem; /* afasta a linha do texto */
+}
+
+/* ===== FAIXA DO TOPO ===== */
+.faixa-topo { /* faixa escura fina */
+    background: var(--roxo-escuro); /* fundo roxo escuro */
+    color: #cfc4d6; /* texto lilás claro */
+    text-align: center; /* centraliza */
+    padding: 0.6rem; /* espaço interno */
+    font-size: 0.6rem; /* letra minúscula */
+    letter-spacing: 0.2em; /* espaço entre letras */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.faixa-topo span { /* cada mensagem */
+    margin: 0 1.5rem; /* espaço dos lados */
+}
+
+/* ===== CABEÇALHO ===== */
+.cabecalho { /* barra do menu */
+    display: flex; /* itens lado a lado */
+    justify-content: space-between; /* um em cada ponta e um no meio */
+    align-items: center; /* alinha verticalmente */
+    padding: 1.2rem 4rem; /* espaço interno */
+    border-bottom: 1px solid var(--osso-escuro); /* linha fina embaixo */
+}
+
+.logo { /* bloco do logo */
+    display: flex; /* imagem e texto lado a lado */
+    align-items: center; /* alinha no meio */
+    gap: 0.8rem; /* espaço entre eles */
+}
+
+.logo img { /* imagem do logo */
+    width: 48px; /* largura fixa */
+    height: 48px; /* altura fixa */
+    border-radius: 50%; /* círculo */
+}
+
+.logo h1 { /* nome no logo */
+    font-size: 1.5rem; /* tamanho */
+}
+
+.logo-separador {
+    color: var(--rosa);
+}
+
+.logo p { /* subtítulo do logo */
+    font-size: 0.5rem; /* minúsculo */
+    letter-spacing: 0.2em; /* espaço entre letras */
+    text-transform: uppercase; /* maiúsculo */
+    color: var(--cinza); /* cinza */
+}
+
+.menu { /* links do menu */
+    display: flex; /* lado a lado */
+    gap: 2rem; /* espaço entre links */
+}
+
+.menu a { /* cada link do menu */
+    font-size: 0.7rem; /* letra pequena */
+    letter-spacing: 0.15em; /* espaço entre letras */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.menu a:hover { /* ao passar o mouse */
+    color: var(--rosa); /* fica rosa */
+}
+
+.busca { /* busca + sacola */
+    display: flex; /* lado a lado */
+    align-items: center; /* alinha no meio */
+    gap: 1rem; /* espaço entre itens */
+}
+
+.busca input { /* campo de pesquisa */
+    border: none; /* sem borda */
+    border-bottom: 1px solid var(--osso-escuro); /* só linha embaixo */
+    background: transparent; /* sem fundo */
+    padding: 0.4rem; /* espaço interno */
+    font-family: var(--fonte-texto); /* fonte do site */
+    outline: none; /* tira contorno ao clicar */
+}
+
+.link-voltar-loja {
+    font-family: var(--fonte-texto);
+}
+
+.busca .link-carrinho {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.busca button { /* botão da lupa */
+    border: none; /* sem borda */
+    background: none; /* sem fundo */
+    cursor: pointer; /* mãozinha ao passar o mouse */
+}
+
+/* ===== HERO ===== */
+.hero { /* seção de abertura */
+    display: grid; /* cria colunas */
+    grid-template-columns: 1fr 1fr; /* duas colunas iguais */
+    align-items: center; /* alinha no meio */
+    gap: 3rem; /* espaço entre colunas */
+    padding: 5rem 4rem; /* espaço interno */
+}
+
+.hero-texto h2 { /* título do hero */
+    font-size: 4.5rem; /* bem grande */
+    margin-bottom: 2rem; /* espaço abaixo */
+}
+
+.hero-texto > p:not(.etiqueta) { /* parágrafo do hero (menos o rótulo) */
+    color: var(--cinza); /* cinza */
+    max-width: 420px; /* limita a largura */
+    margin-bottom: 2rem; /* espaço abaixo */
+}
+
+.botoes { /* linha dos botões */
+    display: flex; /* lado a lado */
+    align-items: center; /* alinha no meio */
+    gap: 2rem; /* espaço entre eles */
+}
+
+.numeros { /* números embaixo do hero */
+    display: flex; /* lado a lado */
+    gap: 2.5rem; /* espaço entre eles */
+    margin-top: 3rem; /* espaço acima */
+    padding-top: 1.5rem; /* espaço interno acima */
+    border-top: 1px solid var(--osso-escuro); /* linha em cima */
+    font-size: 0.6rem; /* letra pequena */
+    color: var(--cinza); /* cinza */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.numeros strong { /* o número em si */
+    display: block; /* fica em cima do texto */
+    font-family: var(--fonte-titulo); /* fonte serifada */
+    font-size: 1.1rem; /* maior */
+    color: var(--texto); /* cor escura */
+    font-weight: 400; /* peso normal */
+}
+
+.hero-imagem { /* coluna da foto */
+    position: relative; /* referência para o cartão */
+}
+
+.hero-imagem-foto {
+    display: block;
+    overflow: hidden;
+    border: 10px solid var(--roxo-escuro);
+}
+
+.hero-imagem img { /* foto principal */
+    height: 600px; /* altura fixa */
+    transition: transform 0.5s ease;
+}
+
+.hero-imagem-foto:hover img,
+.hero-imagem-foto:focus-visible img {
+    transform: scale(1.06);
+}
+
+.destaque { /* cartão branco "Em destaque" */
+    position: absolute; /* posição livre sobre a foto */
+    left: -2rem; /* sai um pouco para a esquerda */
+    bottom: -1.5rem; /* sai um pouco para baixo */
+    background: white; /* fundo branco */
+    border-left: 4px solid var(--rosa); /* barra rosa na esquerda */
+    padding: 1rem 1.5rem; /* espaço interno */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* sombra suave */
+}
+
+.destaque small { /* rótulo do cartão */
+    color: var(--rosa); /* rosa */
+    font-size: 0.55rem; /* minúsculo */
+    text-transform: uppercase; /* maiúsculo */
+    letter-spacing: 0.15em; /* espaço entre letras */
+}
+
+.destaque h3 { /* nome no cartão */
+    font-size: 1.5rem; /* tamanho */
+}
+
+.destaque p { /* linha e ano */
+    font-size: 0.65rem; /* pequeno */
+    color: var(--cinza); /* cinza */
+}
+
+/* ===== ACERVO ===== */
+.acervo { /* seção dos produtos */
+    padding: 5rem 4rem; /* espaço interno */
+    border-top: 1px solid var(--osso-escuro); /* separa o destaque da lista de produtos */
+}
+
+.secao-topo { /* título + descrição */
+    display: flex; /* lado a lado */
+    justify-content: space-between; /* um em cada ponta */
+    align-items: flex-end; /* alinha embaixo */
+    margin-bottom: 2.5rem; /* espaço abaixo */
+}
+
+.descricao { /* texto à direita do título */
+    max-width: 320px; /* limita a largura */
+    font-size: 0.75rem; /* pequeno */
+    color: var(--cinza); /* cinza */
+}
+
+.filtros { /* linha de filtros */
+    display: flex; /* lado a lado */
+    align-items: center; /* alinha no meio */
+    gap: 1.5rem; /* espaço entre itens */
+    padding: 1rem 0; /* espaço em cima e embaixo */
+    border-top: 1px solid var(--osso-escuro); /* linha em cima */
+    margin-bottom: 2rem; /* espaço abaixo */
+    font-size: 0.65rem; /* pequeno */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.acervo > input[type="radio"] { /* os botões de opção que ficam direto na seção acervo */
+    display: none; /* escondidos, só usamos os labels */
+}
+
+.filtros label { /* cada filtro clicável */
+    cursor: pointer; /* mãozinha ao passar o mouse */
+    padding: 0.6rem 1.2rem; /* espaço interno, igual ao do filtro ativo */
+}
+
+#f-todas:checked ~ .filtros label[for="f-todas"], /* quando "Todas" está marcada, destaca o label dela */
+#f-g1:checked ~ .filtros label[for="f-g1"], /* quando 01 está marcada, destaca o label dela */
+#f-g2:checked ~ .filtros label[for="f-g2"], /* quando 02 está marcada, destaca o label dela */
+#f-g3:checked ~ .filtros label[for="f-g3"] { /* quando 03 está marcada, destaca o label dela */
+    background: var(--roxo); /* fundo roxo no filtro selecionado */
+    color: white; /* texto branco */
+}
+
+#f-g1:checked ~ .grade .card:not(.g1) { /* com 01 marcada, pega os cards que NÃO são g1 */
+    display: none; /* e esconde */
+}
+
+#f-g2:checked ~ .grade .card:not(.g2) { /* com 02 marcada, pega os cards que NÃO são g2 */
+    display: none; /* e esconde */
+}
+
+#f-g3:checked ~ .grade .card:not(.g3) { /* com 03 marcada, pega os cards que NÃO são g3 */
+    display: none; /* e esconde */
+}
+
+.filtros span { /* contador de peças */
+    margin-left: auto; /* empurra para a direita */
+    color: var(--cinza); /* cinza */
+}
+
+.grade { /* grade de produtos */
+    display: grid; /* cria colunas */
+    grid-template-columns: repeat(4, 1fr); /* 4 colunas iguais */
+    gap: 1.5rem; /* espaço entre cards */
+}
+
+.foto { /* área da foto do card */
+    position: relative; /* referência para os selos */
+    margin-bottom: 1rem; /* espaço abaixo */
+}
+
+.foto img { /* foto do produto */
+    height: 360px; /* altura fixa */
+}
+
+.geracao, .estado { /* selos coloridos sobre a foto */
+    position: absolute; /* posição livre */
+    top: 0.8rem; /* distância do topo */
+    font-size: 0.6rem; /* pequeno */
+    padding: 0.3rem 0.5rem; /* espaço interno */
+    color: white;
+    line-height: 1.4;
+}
+
+.geracao { /* selo da geração */
+    left: 0.8rem; /* canto esquerdo */
+    background: var(--roxo);
+}
+
+.estado { /* selo do estado */
+    right: 0.8rem; /* canto direito */
+    background: var(--rosa);
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.card small { /* linha da boneca */
+    font-size: 0.6rem; /* pequeno */
+    color: var(--cinza); /* cinza */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.linha { /* nome e preço */
+    display: flex; /* lado a lado */
+    justify-content: space-between; /* um em cada ponta */
+    align-items: baseline; /* alinha pela base do texto */
+    padding-bottom: 0.8rem; /* espaço abaixo */
+    border-bottom: 1px solid var(--osso-escuro); /* linha embaixo */
+}
+
+.linha h3 { /* nome da boneca */
+    font-size: 1.4rem; /* tamanho */
+}
+
+.linha-info {
+    min-width: 0;
+}
+
+.linha-info small {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--cinza);
+    font-size: 0.65rem;
+    line-height: 1.4;
+}
+
+.linha strong { /* preço */
+    font-size: 0.75rem; /* pequeno */
+    font-weight: 500; /* semi-negrito */
+    white-space: nowrap;
+}
+
+.rodape-card { /* "Peça única" + "Adicionar" */
+    display: flex; /* lado a lado */
+    justify-content: space-between; /* um em cada ponta */
+    margin-top: 0.8rem; /* espaço acima */
+    font-size: 0.6rem; /* pequeno */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.rodape-card span { /* "Peça única" */
+    color: var(--rosa); /* rosa */
+}
+
+.rodape-card a { /* "Adicionar" */
+    border-bottom: 1px solid var(--texto); /* sublinhado */
+}
+
+/* ===== THE VAULT ===== */
+.cofre { /* seção escura */
+    display: grid; /* duas colunas */
+    grid-template-columns: 1fr 1.3fr; /* texto menor, cards maiores */
+    align-items: center; /* alinha no meio */
+    gap: 3rem; /* espaço entre colunas */
+    background: var(--roxo-escuro); /* fundo escuro */
+    color: white; /* texto branco */
+    padding: 6rem 4rem; /* espaço interno */
+}
+
+.cofre h2 { /* título "The Vault" */
+    font-size: 5rem; /* enorme */
+}
+
+.cofre em { /* palavra "Vault" */
+    color: var(--rosa-claro); /* rosa claro */
+}
+
+.cofre-texto p:not(.etiqueta) { /* descrição do cofre */
+    font-size: 0.8rem; /* pequeno */
+    color: #cfc4d6; /* lilás claro */
+    margin: 1.5rem 0 2rem; /* espaços em cima e embaixo */
+}
+
+.cofre-cards { /* par de cards */
+    display: grid; /* duas colunas */
+    grid-template-columns: 1fr 1fr; /* iguais */
+    gap: 1.5rem; /* espaço entre eles */
+    align-items: start; /* alinha no topo */
+}
+
+.cofre-card { /* cada card do cofre */
+    position: relative; /* referência para o texto */
+}
+
+.cofre-card-foto {
+    display: block;
+    overflow: hidden;
+}
+
+.cofre-card img { /* foto do card */
+    height: 400px; /* altura fixa */
+    transition: transform 0.5s ease;
+}
+
+.cofre-card-foto:hover img,
+.cofre-card-foto:focus-visible img {
+    transform: scale(1.06);
+}
+
+.cofre-card.baixo { /* segundo card */
+    margin-top: 3rem; /* desce um pouco */
+}
+
+.cofre-card div { /* texto sobre a foto */
+    position: absolute; /* posição livre */
+    left: 1.2rem; /* distância da esquerda */
+    bottom: 1.2rem; /* distância de baixo */
+}
+
+.cofre-card small { /* linha da boneca */
+    font-size: 0.55rem; /* minúsculo */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.cofre-card h3 { /* nome */
+    font-size: 1.8rem; /* tamanho */
+}
+
+.cofre-card p { /* preço */
+    font-size: 0.7rem; /* pequeno */
+    color: var(--rosa-claro); /* rosa claro */
+}
+
+.cofre-chamada {
+    align-self: center;
+    max-width: 320px;
+    color: #cfc4d6;
+}
+
+/* ===== PROTOCOLO ===== */
+.protocolo { /* seção do protocolo */
+    display: grid; /* duas colunas */
+    grid-template-columns: 1fr 2fr; /* título menor, lista maior */
+    gap: 3rem; /* espaço entre colunas */
+    background: white; /* fundo branco */
+    padding: 5rem 4rem; /* espaço interno */
+}
+
+.passos li { /* cada passo */
+    display: grid; /* três colunas */
+    grid-template-columns: 50px 1fr 1.2fr; /* número, título, texto */
+    align-items: center; /* alinha no meio */
+    padding: 1.5rem 0; /* espaço em cima e embaixo */
+    border-top: 1px solid var(--osso-escuro); /* linha em cima */
+}
+
+.passos span { /* número do passo */
+    color: var(--rosa); /* rosa */
+    font-family: var(--fonte-titulo); /* fonte serifada */
+}
+
+.passos h3 { /* título do passo */
+    font-size: 1.4rem; /* tamanho */
+}
+
+.passos p { /* texto do passo */
+    font-size: 0.7rem; /* pequeno */
+    color: var(--cinza); /* cinza */
+}
+
+/* ===== GALERIA ===== */
+.galeria { /* seção sobre a loja */
+    display: grid; /* duas colunas */
+    grid-template-columns: 1fr 3fr; /* selo pequeno, texto grande */
+    align-items: center; /* alinha no meio */
+    background: var(--osso-escuro); /* fundo bege escuro */
+    padding: 6rem 4rem; /* espaço interno */
+}
+
+.selo { /* círculo "Est. 2024" */
+    width: 200px; /* largura */
+    height: 200px; /* altura igual à largura */
+    border: 1px solid var(--roxo); /* contorno fino */
+    border-radius: 50%; /* círculo */
+    display: flex; /* organiza o conteúdo */
+    flex-direction: column; /* um embaixo do outro */
+    align-items: center; /* centraliza horizontalmente */
+    justify-content: center; /* centraliza verticalmente */
+    margin: 0 auto; /* centraliza na coluna */
+}
+
+.selo strong { /* ano */
+    font-family: var(--fonte-titulo); /* fonte serifada */
+    font-size: 1.8rem; /* tamanho */
+    font-weight: 400; /* peso normal */
+}
+
+.selo small { /* "Est" e cidade */
+    font-size: 0.55rem; /* minúsculo */
+    text-transform: uppercase; /* maiúsculo */
+    color: var(--cinza); /* cinza */
+}
+
+.galeria p:not(.etiqueta) { /* texto da galeria */
+    max-width: 600px; /* limita a largura */
+    color: var(--cinza); /* cinza */
+    margin-top: 1rem; /* espaço acima */
+}
+
+/* ===== CONVITE (NEWSLETTER) ===== */
+.convite { /* seção roxa */
+    display: grid; /* duas colunas */
+    grid-template-columns: 1fr 1fr; /* iguais */
+    align-items: center; /* alinha no meio */
+    gap: 3rem; /* espaço entre colunas */
+    background: var(--roxo); /* fundo roxo */
+    color: white; /* texto branco */
+    padding: 5rem 4rem; /* espaço interno */
+}
+
+.convite h2 { /* título */
+    margin-bottom: 0.5rem; /* espaço abaixo */
+}
+
+.convite p:not(.etiqueta) { /* texto de apoio */
+    font-size: 0.7rem; /* pequeno */
+    color: #cfc4d6; /* lilás claro */
+}
+
+.newsletter-mensagens {
+    margin-top: 1rem;
+    color: var(--rosa-claro);
+    font-size: 0.8rem;
+}
+
+.convite label { /* rótulo do e-mail */
+    font-size: 0.6rem; /* minúsculo */
+    text-transform: uppercase; /* maiúsculo */
+    color: #cfc4d6; /* lilás claro */
+}
+
+.convite form div { /* campo + botão */
+    display: flex; /* lado a lado */
+    border-bottom: 1px solid #cfc4d6; /* linha embaixo */
+}
+
+.convite input { /* campo de e-mail */
+    flex: 1; /* ocupa o espaço restante */
+    background: transparent; /* sem fundo */
+    border: none; /* sem borda */
+    color: white; /* texto branco */
+    font-family: var(--fonte-titulo); /* fonte serifada */
+    font-size: 1.2rem; /* tamanho */
+    padding: 0.6rem 0; /* espaço interno */
+    outline: none; /* sem contorno ao clicar */
+}
+
+.convite button { /* seta de enviar */
+    background: none; /* sem fundo */
+    border: none; /* sem borda */
+    color: white; /* branca */
+    cursor: pointer; /* mãozinha */
+}
+
+/* ===== RODAPÉ ===== */
+.rodape { /* rodapé */
+    display: flex; /* duas colunas */
+    justify-content: space-between; /* uma em cada ponta */
+    background: #120a1a; /* roxo bem escuro */
+    color: white; /* texto branco */
+    padding: 3rem 4rem; /* espaço interno */
+}
+
+.rodape h2 { /* nome no rodapé */
+    font-size: 1.5rem; /* tamanho */
+}
+
+.rodape nav { /* links do rodapé */
+    display: flex; /* lado a lado */
+    gap: 1.5rem; /* espaço entre links */
+    margin-top: 1.5rem; /* espaço acima */
+    font-size: 0.55rem; /* minúsculo */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.rodape div:last-child { /* coluna da direita */
+    text-align: right; /* alinha à direita */
+}
+
+.rodape p { /* frase do rodapé */
+    font-family: var(--fonte-titulo); /* fonte serifada */
+    color: var(--rosa-claro); /* rosa claro */
+}
+
+.rodape small { /* aviso legal */
+    font-size: 0.5rem; /* minúsculo */
+    color: var(--cinza); /* cinza */
+}
+
+
+/* ===== CARRINHO: cole este bloco no FINAL do estilo.css ===== */
+.carrinho { /* área principal da página do carrinho */
+    padding: 4rem; /* espaço interno */
+    min-height: 60vh; /* altura mínima, para o rodapé não subir */
+}
+
+.carrinho-topo { /* título da página */
+    margin-bottom: 2.5rem; /* espaço abaixo */
+}
+
+.carrinho-conteudo { /* lista + resumo lado a lado */
+    display: grid; /* cria colunas */
+    grid-template-columns: 2fr 1fr; /* lista maior, resumo menor */
+    gap: 3rem; /* espaço entre colunas */
+    align-items: start; /* alinha no topo */
+}
+
+.item { /* cada peça do carrinho */
+    display: grid; /* três colunas */
+    grid-template-columns: 110px 1fr auto; /* foto, textos, preço */
+    gap: 1.5rem; /* espaço entre colunas */
+    align-items: center; /* alinha no meio */
+    padding: 1.5rem 0; /* espaço em cima e embaixo */
+    border-top: 1px solid var(--osso-escuro); /* linha em cima */
+}
+
+.item img { /* foto da peça */
+    height: 140px; /* altura fixa */
+}
+
+.item-info small { /* linha da boneca */
+    font-size: 0.6rem; /* pequeno */
+    color: var(--cinza); /* cinza */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.item-info h3 { /* nome da boneca */
+    font-size: 1.6rem; /* tamanho */
+}
+
+.item-selo { /* geração e estado */
+    font-size: 0.65rem; /* pequeno */
+    color: var(--rosa); /* rosa */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.item-lado { /* preço e remover */
+    text-align: right; /* alinha à direita */
+}
+
+.item-lado strong { /* preço */
+    display: block; /* fica em cima do link */
+    font-weight: 500; /* semi-negrito */
+    margin-bottom: 0.5rem; /* espaço abaixo */
+}
+
+.item-lado a { /* link remover */
+    font-size: 0.6rem; /* pequeno */
+    text-transform: uppercase; /* maiúsculo */
+    border-bottom: 1px solid var(--texto); /* sublinhado */
+}
+
+.vazio { /* mensagem de carrinho vazio */
+    padding: 2rem 0; /* espaço em cima e embaixo */
+    border-top: 1px solid var(--osso-escuro); /* linha em cima */
+    color: var(--cinza); /* cinza */
+}
+
+.resumo { /* caixa do resumo */
+    background: white; /* fundo branco */
+    border-top: 4px solid var(--rosa); /* barra rosa em cima */
+    padding: 2rem; /* espaço interno */
+}
+
+.resumo h3 { /* título do resumo */
+    font-size: 1.8rem; /* tamanho */
+    margin-bottom: 1.5rem; /* espaço abaixo */
+}
+
+.resumo-linha { /* linha de valor */
+    display: flex; /* texto e valor lado a lado */
+    justify-content: space-between; /* um em cada ponta */
+    padding: 0.8rem 0; /* espaço em cima e embaixo */
+    border-bottom: 1px solid var(--osso-escuro); /* linha embaixo */
+    font-size: 0.8rem; /* pequeno */
+}
+
+.resumo-linha.total { /* linha do total */
+    font-family: var(--fonte-titulo); /* fonte serifada */
+    font-size: 1.5rem; /* maior */
+    border-bottom: none; /* sem linha embaixo */
+    margin-bottom: 1rem; /* espaço abaixo */
+}
+
+.resumo .botao { /* botão finalizar */
+    display: block; /* ocupa a largura toda */
+    text-align: center; /* texto centralizado */
+}
+
+.aviso { /* aviso pequeno */
+    margin-top: 1rem; /* espaço acima */
+    font-size: 0.65rem; /* pequeno */
+    color: var(--cinza); /* cinza */
+    text-align: center; /* centralizado */
+}
+
+.carrinho-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.8fr);
+    gap: 3rem;
+    align-items: start;
+}
+
+.carrinho-item {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--osso-escuro);
+}
+
+.carrinho-item-imagem {
+    display: block;
+    overflow: hidden;
+}
+
+.carrinho-item-imagem img {
+    height: 150px;
+    object-fit: cover;
+}
+
+.carrinho-item-info h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 1.7rem;
+}
+
+.carrinho-item-info p,
+.carrinho-item-info span {
+    color: var(--cinza);
+    font-size: 0.7rem;
+}
+
+.carrinho-item-acoes {
+    text-align: right;
+}
+
+.carrinho-item-acoes strong {
+    display: block;
+    margin-bottom: 0.7rem;
+}
+
+.botao-remover {
+    border: 0;
+    border-bottom: 1px solid var(--texto);
+    padding: 0 0 0.15rem;
+    background: transparent;
+    color: var(--cinza);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+}
+
+.checkout {
+    padding: 2rem;
+    border-top: 4px solid var(--rosa);
+    background: white;
+    box-shadow: 0 12px 32px rgba(27, 15, 38, 0.08);
+}
+
+.checkout h3 {
+    margin-bottom: 0.6rem;
+    font-size: 2rem;
+}
+
+.checkout-intro {
+    color: var(--cinza);
+    font-size: 0.8rem;
+}
+
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 1.5rem 0;
+    padding: 1rem 0;
+    border-top: 1px solid var(--osso-escuro);
+    border-bottom: 1px solid var(--osso-escuro);
+}
+
+.checkout-total strong {
+    color: var(--roxo);
+    font-family: var(--fonte-titulo);
+    font-size: 1.6rem;
+}
+
+.checkout-form {
+    display: grid;
+    gap: 0.55rem;
+}
+
+.checkout-form label {
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.checkout-form input {
+    width: 100%;
+    padding: 0.85rem;
+    border: 1px solid var(--osso-escuro);
+    background: var(--osso);
+    color: var(--texto);
+    font: inherit;
+}
+
+.checkout-form input:focus {
+    border-color: var(--roxo);
+    outline: 2px solid rgba(45, 23, 69, 0.15);
+}
+
+.checkout-form .botao {
+    width: 100%;
+    margin-top: 1rem;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.7rem;
+}
+
+.carrinho-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 560px;
+    padding: 2rem;
+    border-top: 3px solid var(--rosa);
+    background: white;
+}
+
+.carrinho-vazio p {
+    margin: 0;
+    color: var(--cinza);
+}
+
+.carrinho-vazio .botao {
+    display: inline-block;
+}
+
+.voltar-loja {
+    display: inline-block;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--texto);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.ficha-tecnica {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    border-top: 3px solid var(--rosa);
+    background: white;
+}
+
+.ficha-tecnica h3 {
+    margin-bottom: 0.8rem;
+    font-family: var(--fonte-titulo);
+    font-size: 1.7rem;
+}
+
+.ficha-tecnica dl {
+    margin: 0;
+}
+
+.ficha-tecnica dl div {
+    display: grid;
+    grid-template-columns: minmax(100px, 0.6fr) 1fr;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--osso-escuro);
+    font-size: 0.75rem;
+}
+
+.ficha-tecnica dt {
+    color: var(--cinza);
+    text-transform: uppercase;
+}
+
+.ficha-tecnica dd {
+    margin: 0;
+}
+
+/* ===== ZOOM NA FOTO DO CARD: cole este bloco no FINAL do estilo.css ===== */
+.foto { /* moldura da foto do card (já existe, esta regra complementa) */
+    overflow: hidden; /* corta o que passar da moldura quando a foto aumenta */
+}
+
+.foto img { /* foto do produto no card */
+    transition: transform 0.5s ease; /* faz a mudança de tamanho ser suave, em meio segundo */
+}
+
+.foto:hover img { /* quando o mouse passa por cima da foto */
+    transform: scale(1.06); /* aumenta a foto em 6% */
+}
+
+.foto a { /* link que envolve a foto */
+    display: block; /* faz o link ocupar a foto toda */
+}
+
+/* ===== PÁGINA DO PRODUTO ===== */
+.produto { /* área principal da página do produto */
+    padding: 3rem 4rem 5rem; /* espaço interno */
+}
+
+.produto-detalhe {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.produto-detalhe img {
+    max-height: 620px;
+}
+
+.produto-detalhe-info {
+    align-self: center;
+}
+
+.produto-detalhe h2 {
+    font-size: 4rem;
+}
+
+.produto-subtitulo {
+    color: var(--rosa);
+    font-size: 1rem;
+    margin-top: -0.5rem;
+}
+
+.produto-detalhe p {
+    margin-bottom: 1rem;
+}
+
+.produto-detalhe-info .produto-preco {
+    font-family: var(--fonte-titulo);
+    font-size: 2rem;
+    color: var(--roxo);
+    margin-bottom: 1.5rem;
+}
+
+.produto-detalhe .botao {
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+.caminho { /* trilha "Início / Acervo / Nome" */
+    font-size: 0.65rem; /* pequeno */
+    color: var(--cinza); /* cinza */
+    text-transform: uppercase; /* maiúsculo */
+    letter-spacing: 0.1em; /* espaço entre letras */
+    margin-bottom: 2rem; /* espaço abaixo */
+}
+
+.caminho a:hover { /* ao passar o mouse nos links da trilha */
+    color: var(--rosa); /* ficam rosa */
+}
+
+.produto-grade { /* fotos e informações lado a lado */
+    display: grid; /* cria colunas */
+    grid-template-columns: 1fr 1fr; /* duas colunas iguais */
+    gap: 4rem; /* espaço entre colunas */
+    align-items: start; /* alinha no topo */
+}
+
+.foto-grande { /* moldura da foto principal */
+    overflow: hidden; /* corta o zoom */
+    background: var(--roxo-escuro); /* fundo escuro enquanto a foto carrega */
+}
+
+.foto-grande img { /* foto principal */
+    height: 620px; /* altura fixa */
+    transition: transform 0.5s ease; /* zoom suave */
+}
+
+.foto-grande:hover img { /* mouse sobre a foto principal */
+    transform: scale(1.05); /* aumenta 5% */
+}
+
+.miniaturas { /* linha de miniaturas */
+    display: grid; /* cria colunas */
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
+    gap: 1rem; /* espaço entre elas */
+    margin-top: 1rem; /* espaço acima */
+}
+
+.miniaturas img { /* cada miniatura */
+    height: 120px; /* altura fixa */
+    opacity: 0.7; /* um pouco apagada */
+    transition: opacity 0.3s; /* muda suavemente */
+}
+
+.miniaturas img:hover { /* mouse sobre a miniatura */
+    opacity: 1; /* fica com cor total */
+}
+
+.produto-info h2 { /* nome da boneca */
+    font-size: 4rem; /* grande */
+    margin-bottom: 0.5rem; /* espaço abaixo */
+}
+
+.produto-preco { /* preço */
+    font-family: var(--fonte-titulo); /* fonte serifada */
+    font-size: 1.8rem; /* tamanho */
+    color: var(--roxo); /* roxo */
+    margin-bottom: 1.5rem; /* espaço abaixo */
+}
+
+.selos { /* linha de selos */
+    display: flex; /* lado a lado */
+    gap: 0.6rem; /* espaço entre selos */
+    margin-bottom: 1.5rem; /* espaço abaixo */
+}
+
+.selos li { /* cada selo */
+    border: 1px solid var(--roxo); /* contorno roxo */
+    padding: 0.3rem 0.8rem; /* espaço interno */
+    font-size: 0.65rem; /* pequeno */
+    text-transform: uppercase; /* maiúsculo */
+    letter-spacing: 0.1em; /* espaço entre letras */
+}
+
+.produto-texto { /* descrição */
+    color: var(--cinza); /* cinza */
+    margin-bottom: 2rem; /* espaço abaixo */
+    max-width: 520px; /* limita a largura */
+}
+
+.ficha { /* tabela de ficha técnica */
+    width: 100%; /* largura total da coluna */
+    border-collapse: collapse; /* junta as bordas das células */
+    margin-bottom: 2rem; /* espaço abaixo */
+}
+
+.ficha th, .ficha td { /* células da tabela */
+    text-align: left; /* texto à esquerda */
+    padding: 0.8rem 0; /* espaço em cima e embaixo */
+    border-top: 1px solid var(--osso-escuro); /* linha em cima */
+    font-size: 0.8rem; /* pequeno */
+}
+
+.ficha th { /* células de título (coluna da esquerda) */
+    width: 35%; /* ocupa um terço da tabela */
+    font-weight: 400; /* peso normal */
+    color: var(--cinza); /* cinza */
+    text-transform: uppercase; /* maiúsculo */
+    font-size: 0.65rem; /* menor */
+    letter-spacing: 0.1em; /* espaço entre letras */
+}
+
+.botao-grande { /* botão de adicionar */
+    display: block; /* ocupa a largura toda */
+    text-align: center; /* texto centralizado */
+}
+
+.garantias { /* lista de garantias */
+    display: flex; /* lado a lado */
+    justify-content: space-between; /* espalha igualmente */
+    margin-top: 1.5rem; /* espaço acima */
+    font-size: 0.65rem; /* pequeno */
+    color: var(--cinza); /* cinza */
+    text-transform: uppercase; /* maiúsculo */
+}
+/* ===== PÁGINA DE OBRIGADO PELA COMPRA ===== */
+.obrigado { /* área central da página de agradecimento */
+    display: flex; /* organiza o conteúdo em coluna */
+    flex-direction: column; /* um item embaixo do outro */
+    align-items: center; /* centraliza horizontalmente */
+    justify-content: center; /* centraliza verticalmente */
+    text-align: center; /* texto centralizado */
+    min-height: 65vh; /* altura mínima, para o rodapé ficar lá embaixo */
+    padding: 4rem 2rem; /* espaço interno */
+    background: white; /* fundo branco, como a seção de protocolo */
+}
+
+.obrigado::before { /* círculo com o sinal de certo, criado só pelo CSS */
+    content: "✓"; /* o símbolo que aparece dentro do círculo */
+    display: flex; /* permite centralizar o símbolo */
+    align-items: center; /* centraliza verticalmente o símbolo */
+    justify-content: center; /* centraliza horizontalmente o símbolo */
+    width: 80px; /* largura do círculo */
+    height: 80px; /* altura igual à largura */
+    border: 1px solid var(--rosa); /* contorno rosa fino */
+    border-radius: 50%; /* transforma o quadrado em círculo */
+    color: var(--rosa); /* cor do símbolo */
+    font-size: 2rem; /* tamanho do símbolo */
+    margin-bottom: 2rem; /* espaço abaixo do círculo */
+}
+
+.obrigado h2 { /* título "Obrigado pela compra!" */
+    font-size: 4rem; /* título grande */
+    color: var(--roxo); /* roxo da loja */
+    margin-bottom: 1rem; /* espaço abaixo */
+}
+
+.obrigado p { /* texto explicando o prazo */
+    max-width: 480px; /* limita a largura para ficar fácil de ler */
+    color: var(--cinza); /* cinza dos textos secundários */
+    margin-bottom: 2.5rem; /* espaço antes do botão */
+}
+
+/* link "Carrinho" do cabeçalho (o segundo nav, sem classe) */
+.cabecalho > nav:last-child a { /* links do último nav dentro do cabeçalho */
+    font-size: 0.7rem; /* letra pequena, igual ao menu */
+    letter-spacing: 0.15em; /* espaço entre letras */
+    text-transform: uppercase; /* maiúsculo */
+}
+
+.cabecalho > nav:last-child .link-carrinho {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.icone-carrinho {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+.contador-carrinho {
+    display: inline-flex;
+    min-width: 1.2rem;
+    height: 1.2rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--rosa);
+    color: white;
+    font-size: 0.6rem;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+.cabecalho > nav:last-child a:hover { /* ao passar o mouse */
+    color: var(--rosa); /* fica rosa */
+}
+
+/* ===== PÁGINA THE VAULT: cole no FINAL do estilo.css ===== */
+.pagina-cofre { /* área principal escura da página do cofre */
+    background: var(--roxo-escuro); /* fundo roxo bem escuro */
+    color: white; /* texto branco */
+    padding: 5rem 4rem; /* espaço interno */
+}
+
+.cofre-topo { /* bloco do título */
+    margin-bottom: 3.5rem; /* espaço abaixo */
+}
+
+.cofre-topo h2 { /* título "The Vault" */
+    font-size: 5rem; /* título grande */
+    margin-bottom: 1rem; /* espaço abaixo */
+}
+
+.cofre-topo em { /* palavra "Vault" */
+    color: var(--rosa-claro); /* rosa claro */
+}
+
+.cofre-topo p:not(.etiqueta) { /* frase de apoio */
+    color: #cfc4d6; /* lilás claro */
+    max-width: 480px; /* limita a largura */
+}
+
+.cofre-grade { /* grade com as 3 bonecas */
+    display: grid; /* cria colunas */
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
+    gap: 2rem; /* espaço entre os cards */
+    margin-bottom: 4rem; /* espaço abaixo */
+}
+
+.cofre-foto { /* moldura da foto */
+    display: block; /* o link ocupa a foto toda */
+    overflow: hidden; /* corta o zoom na moldura */
+    margin-bottom: 1.2rem; /* espaço abaixo */
+}
+
+.cofre-foto img { /* foto da boneca */
+    height: 520px; /* altura fixa */
+    transition: transform 0.5s ease; /* zoom suave */
+}
+
+.cofre-foto:hover img { /* mouse sobre a foto */
+    transform: scale(1.06); /* aumenta 6% */
+}
+
+.cofre-item small { /* linha e ano */
+    font-size: 0.65rem; /* pequeno */
+    text-transform: uppercase; /* maiúsculo */
+    letter-spacing: 0.15em; /* espaço entre letras */
+    color: #cfc4d6; /* lilás claro */
+}
+
+.cofre-item h3 { /* nome da boneca */
+    font-size: 2rem; /* tamanho */
+    margin: 0.3rem 0; /* espaço em cima e embaixo */
+}
+
+.cofre-preco { /* preço */
+    color: var(--rosa-claro); /* rosa claro */
+    font-size: 0.9rem; /* tamanho */
+    margin-bottom: 1rem; /* espaço abaixo */
+}
+
+.link-claro { /* link "Ver peça" */
+    font-size: 0.65rem; /* pequeno */
+    text-transform: uppercase; /* maiúsculo */
+    letter-spacing: 0.15em; /* espaço entre letras */
+    border-bottom: 1px solid white; /* sublinhado branco */
+    padding-bottom: 0.2rem; /* afasta a linha do texto */
+}
+
+.link-claro:hover { /* mouse sobre o link */
+    color: var(--rosa-claro); /* fica rosa claro */
+    border-color: var(--rosa-claro); /* sublinhado também */
+}
+
+@media (max-width: 760px) {
+    .carrinho {
+        padding: 2rem 1.25rem;
+    }
+
+    .carrinho-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .carrinho-item {
+        grid-template-columns: 82px minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .carrinho-item-imagem img {
+        height: 110px;
+    }
+
+    .carrinho-item-acoes {
+        grid-column: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+    }
+
+    .carrinho-item-acoes strong {
+        margin: 0;
+    }
+
+    .checkout {
+        padding: 1.5rem;
+    }
+
+    .produto {
+        padding: 2rem 1.25rem 3rem;
+    }
+
+    .produto-detalhe {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .produto-detalhe h2 {
+        font-size: 3rem;
+    }
+}
+
+.logo-circulo { /* círculo do logotipo */
+    width: 48px; /* largura */
+    height: 48px; /* altura igual à largura */
+    border: 1px solid var(--texto); /* contorno fino escuro */
+    border-radius: 50%; /* transforma o quadrado em círculo */
+    display: flex; /* permite centralizar as letras */
+    align-items: center; /* centraliza verticalmente */
+    justify-content: center; /* centraliza horizontalmente */
+    font-family: var(--fonte-titulo); /* mesma fonte serifada dos títulos */
+    font-size: 1.15rem; /* tamanho das letras */
+    color: var(--texto); /* cor das letras */
+}
+/* ===== PÁGINA DE CONTATO: cole no FINAL do estilo.css ===== */
+.contato { /* área principal da página de contato */
+    display: grid; /* cria colunas */
+    grid-template-columns: 1fr 1.2fr; /* texto menor, formulário maior */
+    gap: 5rem; /* espaço entre colunas */
+    align-items: start; /* alinha no topo */
+    padding: 5rem 4rem; /* espaço interno */
+}
+
+.contato-info h2 { /* título "Contato" */
+    font-size: 4.5rem; /* título grande */
+    color: var(--roxo); /* roxo da loja */
+    margin-bottom: 1.5rem; /* espaço abaixo */
+}
+
+.contato-texto { /* texto de apresentação */
+    color: var(--cinza); /* cinza */
+    max-width: 420px; /* limita a largura */
+    margin-bottom: 2.5rem; /* espaço abaixo */
+}
+
+.canais li { /* cada canal de contato */
+    padding: 1rem 0; /* espaço em cima e embaixo */
+    border-top: 1px solid var(--osso-escuro); /* linha em cima */
+    font-family: var(--fonte-titulo); /* fonte serifada */
+    font-size: 1.3rem; /* tamanho */
+}
+
+.canais span { /* nome do canal (E-mail, Instagram...) */
+    display: block; /* fica em cima do valor */
+    font-family: var(--fonte-texto); /* fonte de texto comum */
+    font-size: 0.6rem; /* pequeno */
+    color: var(--rosa); /* rosa */
+    text-transform: uppercase; /* maiúsculo */
+    letter-spacing: 0.2em; /* espaço entre letras */
+}
+
+.contato-form { /* caixa do formulário */
+    background: white; /* fundo branco */
+    border-top: 4px solid var(--rosa); /* barra rosa em cima */
+    padding: 2.5rem; /* espaço interno */
+}
+
+.contato-sucesso {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-left: 4px solid var(--rosa);
+    background: var(--osso);
+    color: var(--texto);
+}
+
+.contato-form ul.errorlist {
+    margin-top: 0.4rem;
+    color: var(--rosa);
+    font-size: 0.75rem;
+}
+
+.contato-form label { /* rótulo de cada campo */
+    display: block; /* ocupa a linha toda */
+    font-size: 0.6rem; /* pequeno */
+    color: var(--cinza); /* cinza */
+    text-transform: uppercase; /* maiúsculo */
+    letter-spacing: 0.2em; /* espaço entre letras */
+    margin-top: 1.5rem; /* espaço acima */
+}
+
+.contato-form input, /* campos de texto */
+.contato-form select, /* lista de assuntos */
+.contato-form textarea { /* campo de mensagem */
+    width: 100%; /* ocupam a largura toda */
+    border: none; /* sem borda padrão */
+    border-bottom: 1px solid var(--osso-escuro); /* só linha embaixo */
+    background: transparent; /* sem fundo */
+    padding: 0.7rem 0; /* espaço interno */
+    font-family: var(--fonte-titulo); /* fonte serifada */
+    font-size: 1.2rem; /* tamanho */
+    color: var(--texto); /* cor do texto */
+    outline: none; /* tira o contorno azul ao clicar */
+}
+
+.contato-form input:focus, /* campo clicado */
+.contato-form select:focus, /* lista clicada */
+.contato-form textarea:focus { /* mensagem clicada */
+    border-bottom-color: var(--rosa); /* linha fica rosa */
+}
+
+.contato-form textarea { /* campo de mensagem */
+    resize: vertical; /* só pode esticar para baixo */
+}
+
+.contato-form .botao { /* botão enviar */
+    display: block; /* ocupa a largura toda */
+    width: 100%; /* largura total */
+    border: none; /* sem borda padrão */
+    margin-top: 2rem; /* espaço acima */
+    cursor: pointer; /* mãozinha ao passar o mouse */
+    font-family: var(--fonte-texto); /* fonte do site */
+}
+
+.cabecalho > nav:last-child a { /* link Carrinho do cabeçalho (cole só se ainda não colou antes) */
+    font-size: 0.7rem; /* letra pequena */
+    letter-spacing: 0.15em; /* espaço entre letras */
+    text-transform: uppercase; /* maiúsculo */
+}

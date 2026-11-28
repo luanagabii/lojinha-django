@@ -1,0 +1,236 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghoul • Vault</title>
+    <link rel="icon" type="image/png" href="{% static 'loja/img/favicon.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Acelera a conexão com o Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet"> <!-- Carrega as mesmas fontes do site -->
+    <!-- Link para o CSS externo -->
+    <link rel="stylesheet" href="{% static 'loja/css/estilo.css' %}">
+
+</head>
+<body>
+ <div class="faixa-topo"> <!-- Faixa escura bem fina no topo -->
+            <span>Envio segurado para todo o Brasil</span> <!-- Primeira mensagem da faixa -->
+            <span>•</span>
+            <span>Curadoria especializada em Monster High</span> <!-- Segunda mensagem da faixa -->
+        </div>
+
+        <header class="cabecalho"> <!-- Cabeçalho do site -->
+            <div class="logo"> <!-- Bloco do logotipo -->
+                <div class="logo-circulo">GV</div> <!-- Imagem do logotipo -->
+                <div> <!-- Agrupa nome e subtítulo -->
+                    <h1>Ghoul <span class="logo-separador">•</span> Vault</h1> <!-- Nome da loja -->
+                    <p>Monster High Archive</p> <!-- Subtítulo pequeno do logo -->
+                </div>
+            </div>
+
+            <nav class="menu"> <!-- Menu de navegação -->
+                <a href="#acervo">Acervo</a> <!-- Link para o acervo -->
+                <a href="#vault">The Vault</a> <!-- Link para o cofre -->
+                <a href="#curadoria">Curadoria</a> <!-- Link para a curadoria -->
+                <a href="#galeria">A Galeria</a> <!-- Link para a galeria -->
+                <a href="{% url 'loja:contato' %}">Contato</a>
+            </nav>
+
+            <nav> <!-- Agrupar carrinho -->
+            <a class="link-carrinho" href="{% url 'loja:carrinho' %}" aria-label="Carrinho, {{ carrinho_quantidade }} itens">
+                <svg class="icone-carrinho" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="10" cy="20" r="1" fill="currentColor"/>
+                    <circle cx="18" cy="20" r="1" fill="currentColor"/>
+                </svg>
+                <span>Carrinho</span>
+                <span class="contador-carrinho">{{ carrinho_quantidade }}</span>
+            </a>
+        </nav>
+        </header>
+
+
+        <main> <!-- Conteúdo principal -->
+
+            <section class="hero"> <!-- Seção de abertura -->
+                <div class="hero-texto"> <!-- Coluna do texto -->
+                    <p class="etiqueta">Arquivo vivo · Peças únicas</p> <!-- Pequeno rótulo rosa -->
+                    <h2>Ícones não envelhecem. <em>Eles viram acervo.</em></h2> <!-- Título grande, o itálico fica roxo -->
+                    <p>Bonecas Monster High selecionadas uma a uma, documentadas com rigor e preservadas para a próxima coleção.</p> <!-- Texto de apoio -->
+                    <div class="botoes"> <!-- Agrupa os dois botões -->
+                        <a href="#acervo" class="botao">Explorar o acervo →</a> <!-- Botão principal roxo -->
+                        <a href="#vault" class="link-sublinhado">Entrar no vault</a> <!-- Link com sublinhado -->
+                    </div>
+                    <ul class="numeros"> <!-- Lista de números do rodapé do hero -->
+                        <li><strong>01</strong> Unidade por peça</li> <!-- Primeiro número -->
+                        <li><strong>G1—G3</strong> Todas as gerações</li> <!-- Segundo número -->
+                        <li><strong>100%</strong> Inspecionadas</li> <!-- Terceiro número -->
+                    </ul>
+                </div>
+                <div class="hero-imagem"> <!-- Coluna da foto grande -->
+                    {% if draculaura %}
+                    <a class="hero-imagem-foto" href="{% url 'loja:produto' draculaura.id %}" aria-label="Ver produto Draculaura">
+                        <img src="{% static draculaura.imagem %}" alt="Boneca Draculaura com visual vampírico, posada em destaque sob iluminação roxa e verde">
+                    </a>
+                    {% else %}
+                    <img src="{% static 'loja/img/dracu-vampheart.jpg' %}" alt="Boneca Draculaura com visual vampírico, posada em destaque sob iluminação roxa e verde">
+                    {% endif %}
+                    <div class="destaque"> <!-- Cartão branco sobre a foto -->
+                        <small>Em destaque</small> <!-- Rótulo do cartão -->
+                        <h3>Draculaura</h3> <!-- Nome da boneca -->
+                        <p>Vampire Heart · 2023</p> <!-- Linha e ano -->
+                    </div>
+                </div>
+            </section>
+
+            <section class="acervo" id="acervo"> <!-- Seção dos produtos -->
+                <div class="secao-topo"> <!-- Título e descrição lado a lado -->
+                    <div> <!-- Bloco do título -->
+                        <p class="etiqueta">Disponíveis agora</p> <!-- Rótulo rosa -->
+                        <h2>Nossos produtos</h2>
+                    </div>
+                    <p class="descricao">Cada peça é fotografada, inspecionada e catalogada individualmente. Não trabalhamos com reposição.</p> <!-- Texto à direita -->
+                </div>
+
+                <input type="radio" name="filtro" id="f-todas" checked>
+                <input type="radio" name="filtro" id="f-g1">
+                <input type="radio" name="filtro" id="f-g2">
+                <input type="radio" name="filtro" id="f-g3">
+                <div class="filtros">
+                    <label for="f-todas">Todas</label>
+                    <label for="f-g1">G1</label>
+                    <label for="f-g2">G2</label>
+                    <label for="f-g3">G3</label>
+                    <span>{{ produtos|length }} peças catalogadas</span>
+                </div>
+                <div class="grade">
+                    {% for produto in produtos %}
+                    <article class="card{% if produto.geracao %} {{ produto.geracao|lower }}{% endif %}">
+                        <div class="foto">
+                            <a href="{% url 'loja:produto' produto.id %}" aria-label="Ver {{ produto.nome }}">
+                                <img src="{% static produto.imagem %}" alt="{{ produto.nome }}">
+                            </a>
+                            {% if produto.geracao %}<span class="geracao">{{ produto.geracao }}</span>{% endif %}
+                            {% if produto.estado %}<span class="estado">{{ produto.estado }}</span>{% endif %}
+                        </div>
+                        <div class="linha">
+                            <div class="linha-info">
+                                <h3>{{ produto.nome }}</h3>
+                                {% if produto.subtitulo %}<small>{{ produto.subtitulo }}</small>{% endif %}
+                            </div>
+                            <strong>R$ {{ produto.preco }}</strong>
+                        </div>
+                        <div class="rodape-card">
+                            <a href="{% url 'loja:produto' produto.id %}">Ver detalhes</a>
+                        </div>
+                    </article>
+                    {% empty %}
+                    <p>Nenhum produto cadastrado ainda.</p>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="cofre" id="vault"> <!-- Seção escura The Vault -->
+                <div class="cofre-texto"> <!-- Coluna do texto -->
+                    <p class="etiqueta">A ala reservada</p> <!-- Rótulo rosa -->
+                    <h2>The <em>Vault</em></h2> <!-- Título, "Vault" em itálico rosa claro -->
+                    <p>O cofre reúne edições difíceis de encontrar, lotes limitados e peças em estado excepcional. Acesso para quem sabe o que procura.</p> <!-- Descrição -->
+                    <a href="{% url 'loja:cofre' %}" class="botao-claro">Abrir o cofre →</a> <!-- Botão branco -->
+                </div>
+                <div class="cofre-cards"> <!-- Coluna dos dois cards -->
+                    <article class="cofre-card"> <!-- Card 1 do cofre -->
+                        {% if scarah %}
+                        <a class="cofre-card-foto" href="{% url 'loja:produto' scarah.id %}" aria-label="Ver produto Scarah Screams">
+                            <img src="{% static scarah.imagem %}" alt="Boneca Scarah Screams">
+                        </a>
+                        {% else %}
+                        <img src="{% static 'loja/img/skullector.webp' %}" alt="Boneca Scarah Screams">
+                        {% endif %}
+                        <div> <!-- Texto sobre a foto -->
+                            <small>Skullector · 2026</small> <!-- Linha da boneca -->
+                            <h3>Scarah Screams</h3>
+                        </div>
+                    </article>
+                    <article class="cofre-card baixo"> <!-- Card 2 do cofre, mais baixo na tela -->
+                        {% if twyla %}
+                        <a class="cofre-card-foto" href="{% url 'loja:produto' twyla.id %}" aria-label="Ver produto Twyla">
+                            <img src="{% static twyla.imagem %}" alt="Boneca Twyla Sweet Screams Sdcc">
+                        </a>
+                        {% else %}
+                        <img src="{% static 'loja/img/skullector-tywla.webp' %}" alt="Boneca Twyla Sweet Screams Sdcc">
+                        {% endif %}
+                        <div> <!-- Texto sobre a foto -->
+                            <small>Skullector · 2026</small> <!-- Linha da boneca -->
+                            <h3>Twyla Sweet Screams Sdcc</h3>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="protocolo" id="curadoria"> <!-- Seção do protocolo -->
+                <div> <!-- Coluna do título -->
+                    <p class="etiqueta">Nosso protocolo</p> <!-- Rótulo rosa -->
+                    <h2>Da coleção para a galeria.</h2> <!-- Título -->
+                </div>
+                <ol class="passos"> <!-- Lista numerada dos passos -->
+                    <li><span>01</span><h3>Origem verificada</h3><p>Investigamos edição, ano, lote e histórico conhecido da peça.</p></li> <!-- Passo 1 -->
+                    <li><span>02</span><h3>Inspeção minuciosa</h3><p>Avaliamos cabelo, maquiagem, articulações, roupas e cada acessório.</p></li> <!-- Passo 2 -->
+                    <li><span>03</span><h3>Ficha transparente</h3><p>Você recebe exatamente a peça fotografada, com todas as marcas descritas.</p></li> <!-- Passo 3 -->
+                    <li><span>04</span><h3>Envio de acervo</h3><p>Embalagem sem ácidos, proteção individual e transporte segurado.</p></li> <!-- Passo 4 -->
+                </ol>
+            </section>
+
+            <section class="galeria" id="galeria"> <!-- Seção sobre a loja -->
+                <div class="selo"> <!-- Círculo "Est. 2024" -->
+                    <small>Est</small> <!-- Palavra pequena -->
+                    <strong>2020</strong> <!-- Ano -->
+                    <small>Palmares</small> <!-- Cidade -->
+                </div>
+                <div> <!-- Coluna do texto -->
+                    <p class="etiqueta">A galeria</p> <!-- Rótulo rosa -->
+                    <h2>Colecionar é preservar uma história.</h2> <!-- Título -->
+                    <p>A Ghoul Vault nasceu da vontade de tratar cada boneca como o objeto de design e cultura que ela é. Aqui, não há prateleiras infinitas: há escolhas, contexto e memória.</p> <!-- Texto -->
+                </div>
+            </section>
+
+            <section class="convite" id="contato"> <!-- Seção roxa da newsletter -->
+                <div> <!-- Coluna do título -->
+                    <p class="etiqueta">Convites do cofre</p> <!-- Rótulo rosa -->
+                    <h2>Saiba antes de todo mundo.</h2> <!-- Título -->
+                    <p>Novas entradas são raras. Receba os próximos drops e aberturas privadas do Vault.</p> <!-- Texto -->
+                    {% if messages %}
+                    <ul class="newsletter-mensagens">
+                        {% for message in messages %}
+                        <li>{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <form action="{% url 'loja:obrigadoemail' %}" method="post"> <!-- Formulário de e-mail -->
+                    {% csrf_token %}
+                    <label for="email">Seu melhor e-mail</label> <!-- Rótulo do campo -->
+                    <div> <!-- Agrupa campo e botão -->
+                        <input type="email" name="email" id="email" placeholder="colecionador@email.com" required> <!-- Campo de e-mail -->
+                        <button type="submit">→</button> <!-- Botão de enviar -->
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <footer class="rodape"> <!-- Rodapé do site -->
+            <div> <!-- Coluna esquerda -->
+                <h2>Ghoul <span class="logo-separador">•</span> Vault</h2> <!-- Nome da loja -->
+                <nav> <!-- Links do rodapé -->
+                    <a href="#acervo">Acervo</a> <!-- Link 1 -->
+                    <a href="#vault">Vault</a> <!-- Link 2 -->
+                    <a href="{% url 'loja:contato' %}">Contato</a> <!-- Link 3 -->
+                </nav>
+            </div>
+            <div> <!-- Coluna direita -->
+                <p>Curadoria independente de bonecas para colecionadores.</p> <!-- Frase do rodapé -->
+                <small>© 2026 Ghoul Vault - Desenvolvido por Luana Gabriela. 
+                Monster High é marca de seus respectivos proprietários. Loja independente.</small> <!-- Aviso legal -->
+            </div>
+        </footer>
+    </body>
+</html>
