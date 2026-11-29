@@ -496,6 +496,7 @@ em { /* itálicos dos títulos */
 
 .cofre-card small { /* linha da boneca */
     font-size: 0.55rem; /* minúsculo */
+    color: var(--rosa);
     text-transform: uppercase; /* maiúsculo */
 }
 
@@ -868,8 +869,8 @@ em { /* itálicos dos títulos */
 
 .checkout-total strong {
     color: var(--roxo);
-    font-family: var(--fonte-titulo);
-    font-size: 1.6rem;
+    font-family: var(--fonte-texto);
+    font-size: 1.3rem;
 }
 
 .checkout-form {
